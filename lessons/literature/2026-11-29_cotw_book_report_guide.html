@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="primer-week" content="11">
+  <meta name="primer-day" content="2">
+  <meta name="primer-uuid" content="9a3351e3-4cd6-54f5-ad34-aebbdcf6ca75">
+  
+  <title>Writing Your Fifth-Grade Book Report — The Call of the Wild</title>
+  <!-- Google Fonts: Cormorant Garamond, EB Garamond & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Neo-Victorian Base Palette Variables */
+    :root {
+      --bg-body-outer: #1a1410;
+      --bg-body-image: radial-gradient(circle at center, rgba(30, 20, 15, 0.4) 0%, rgba(10, 7, 5, 0.9) 100%), linear-gradient(to bottom, #140d09, #241810, #140d09);
+      --bg-paper: #f9f5eb;
+      --bg-paper-dark: #f2ebd9;
+      --bg-paper-image: radial-gradient(#e8dfc8 1px, transparent 1px);
+      --text-ink: #2b1f17;
+      --text-muted: #5c4a3e;
+      --border-gold: #c5a059;
+      --border-gold-light: #e6c88b;
+      --accent-burgundy: #7a1c1c;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-body-size: 25.2px;
+      --font-body-weight: 400;
+      --page-box-shadow: 0 0 0 12px #261b14, 0 0 0 14px var(--border-gold), 0 25px 60px rgba(0, 0, 0, 0.85);
+      --plate-box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+      --border-width-base: 2px;
+      --scroll-behavior: smooth;
+    }
+
+    /* Color E-Ink Mode Overrides (Boox Note Air C & Kaleido 3 Hardware System) */
+    body.mode-eink {
+      --bg-body-outer: #ffffff;
+      --bg-body-image: none;
+      --bg-paper: #ffffff;
+      --bg-paper-dark: #f8f8f8;
+      --bg-paper-image: none;
+      --text-ink: #000000;
+      --text-muted: #000000;
+      --border-gold: #000000;
+      --border-gold-light: #000000;
+      --accent-burgundy: #800000;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'EB Garamond', serif;
+      --font-body-size: 28.8px;
+      --font-body-weight: 500;
+      --page-box-shadow: none;
+      --plate-box-shadow: none;
+      --border-width-base: 2px;
+      --scroll-behavior: auto;
+      padding: 0;
+      margin: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 120%;
+      scroll-behavior: var(--scroll-behavior);
+    }
+
+    body {
+      background-color: var(--bg-body-outer);
+      background-image: var(--bg-body-image);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      font-size: var(--font-body-size);
+      font-weight: var(--font-body-weight);
+      line-height: 1.8;
+      padding: 3rem 1rem;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Stationary Fixed Outer Frame for E-Ink Viewport */
+    body.mode-eink::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      border: 3px solid #000000;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Paginated Multi-Column Container for E-Ink Mode */
+    body.mode-eink .book-page {
+      width: 100vw;
+      height: calc(100vh - 116px);
+      max-width: 100vw;
+      margin-top: 70px;
+      margin-bottom: 46px;
+      margin-left: 0;
+      margin-right: 0;
+      padding: 0;
+      column-width: 100vw;
+      column-gap: 0;
+      column-fill: auto;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      border: none;
+      box-shadow: none;
+      box-sizing: border-box;
+    }
+
+    /* Internal Side Padding for Block Elements in E-Ink Mode */
+    body.mode-eink .book-header,
+    body.mode-eink .chapter,
+    body.mode-eink .exercise-section,
+    body.mode-eink .flourish-divider,
+    body.mode-eink .grammar-callout,
+    body.mode-eink .character-dialogue,
+    body.mode-eink figure.book-plate,
+    body.mode-eink .book-footer {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+      box-sizing: border-box;
+    }
+
+    /* Fragmentation & BFC Rules for E-Ink */
+    body.mode-eink section,
+    body.mode-eink .chapter,
+    body.mode-eink .exercise-section,
+    body.mode-eink .page {
+      display: block;
+      width: 100%;
+      min-height: 0 !important;
+      min-height: auto !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+      -webkit-column-break-inside: auto !important;
+      break-before: auto !important;
+      page-break-before: auto !important;
+      scroll-snap-align: none !important;
+    }
+
+    /* Protected Containers: Never Break Across Columns/Pages */
+    body.mode-eink figure,
+    body.mode-eink .character-dialogue,
+    body.mode-eink .grammar-callout,
+    body.mode-eink .math-callout,
+    body.mode-eink .study-box,
+    body.mode-eink .reflection-point,
+    body.mode-eink .arc-cards,
+    body.mode-eink .arc-card,
+    body.mode-eink .summary-card,
+    body.mode-eink .poem-stanza,
+    body.mode-eink .word-bank-box,
+    body.mode-eink .dictation-item,
+    body.mode-eink .matching-item,
+    body.mode-eink .morphology-item,
+    body.mode-eink blockquote,
+    body.mode-eink table {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    /* Exceptions: Large Multi-Page Containers Allowed to Fragment Across Pages */
+    body.mode-eink .poem-box {
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+      -webkit-column-break-inside: auto !important;
+    }
+
+    body.mode-eink h1,
+    body.mode-eink h2,
+    body.mode-eink h3,
+    body.mode-eink h4,
+    body.mode-eink h5,
+    body.mode-eink .chapter-heading,
+    body.mode-eink .character-name {
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+
+    body.mode-eink .chapter-heading {
+      margin-top: 1.2rem;
+      margin-bottom: 0.8rem;
+      break-before: auto !important;
+    }
+
+    body.mode-eink .chapter-subtitle {
+      color: #000000;
+      margin-top: -0.4rem;
+      margin-bottom: 1rem;
+      text-indent: 0;
+    }
+
+    body.mode-eink .flourish-divider {
+      display: block;
+      margin: 3.5rem 0 !important;
+      padding: 0 !important;
+      line-height: 1.2 !important;
+      font-size: 1.4rem !important;
+      text-align: center;
+      clear: both;
+      break-inside: avoid !important;
+      break-before: auto !important;
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
+
+    body.mode-eink p.story-paragraph {
+      margin-bottom: 1rem;
+      widows: 2;
+      orphans: 2;
+    }
+
+    body.mode-eink .character-dialogue {
+      margin: 1rem 0;
+      padding: 0.8rem 1.2rem;
+      background: #f8f8f8;
+      border-left: 5px solid #000000 !important;
+      border-top: 3px solid #000000 !important;
+      border-bottom: 3px solid #000000 !important;
+      border-right: 3px solid #000000 !important;
+    }
+
+    body.mode-eink .grammar-callout,
+    body.mode-eink .math-callout {
+      margin: 1.2rem 0;
+      padding: 1.2rem 1.5rem;
+      background: #f8f8f8;
+      border-left: 6px solid #800000 !important;
+      border-top: 3px solid #000000 !important;
+      border-bottom: 3px solid #000000 !important;
+      border-right: 3px solid #000000 !important;
+    }
+
+    body.mode-eink .mode-toggle-container,
+    body.mode-eink #mode-toggle-btn {
+      display: none !important;
+    }
+
+    /* Floated Image Strategy for E-Ink */
+    body.mode-eink figure.book-plate {
+      float: left;
+      width: 100%;
+      margin: 0 0 1em 0;
+      border: none !important;
+      padding: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    body.mode-eink figure.book-plate img {
+      width: 100%;
+      max-height: 40vh;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    body.mode-eink figure.book-plate figcaption {
+      font-size: 0.95rem;
+      font-style: italic;
+      text-align: center;
+      margin-top: 0.4em;
+      color: #000000;
+    }
+
+    /* Fixed Position Corner Flourishes for Every E-Ink Viewport */
+    body.mode-eink .corner-flourish {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      border: 3px solid #000000;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    body.mode-eink .corner-tl { top: 16px; left: 16px; border-right: none; border-bottom: none; }
+    body.mode-eink .corner-tr { top: 16px; right: 16px; border-left: none; border-bottom: none; }
+    body.mode-eink .corner-bl { bottom: 52px; left: 16px; border-right: none; border-top: none; }
+    body.mode-eink .corner-br { bottom: 52px; right: 16px; border-left: none; border-top: none; }
+
+    /* Hardware E-Ink Media Query Auto-Detection */
+    @media (update: slow), (prefers-contrast: more) {
+      :root:not(.mode-lcd-user) {
+        --bg-body-outer: #ffffff;
+        --bg-body-image: none;
+        --bg-paper: #ffffff;
+        --bg-paper-dark: #f8f8f8;
+        --bg-paper-image: none;
+        --text-ink: #000000;
+        --text-muted: #000000;
+        --border-gold: #000000;
+        --border-gold-light: #000000;
+        --accent-burgundy: #800000;
+        --font-heading: 'Cinzel', serif;
+        --font-body: 'EB Garamond', serif;
+        --font-body-size: 28.8px;
+        --font-body-weight: 500;
+        --page-box-shadow: none;
+        --plate-box-shadow: none;
+        --border-width-base: 2px;
+        --scroll-behavior: auto;
+      }
+    }
+
+    /* Book Page Container (Classic LCD Mode Base) */
+    .book-page {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--bg-paper);
+      background-image: var(--bg-paper-image);
+      background-size: 24px 24px;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--page-box-shadow);
+      padding: 4rem 4.5rem;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .book-page {
+        padding: 2.5rem 1.8rem;
+      }
+    }
+
+    /* Mode Switcher Button (Top Right Margin) */
+    .mode-toggle-container {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 100;
+    }
+
+    .mode-toggle-btn {
+      background: var(--bg-paper-dark);
+      border: 1px solid var(--border-gold);
+      color: var(--text-ink);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .mode-toggle-btn:hover {
+      background: var(--accent-burgundy);
+      color: #ffffff;
+    }
+
+    /* Ornate Filigree Corner Accents (LCD Base) */
+    .corner-flourish {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: var(--border-width-base) solid var(--border-gold);
+      pointer-events: none;
+    }
+
+    .corner-tl { top: 16px; left: 16px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 16px; right: 180px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 16px; left: 16px; border-right: none; border-top: none; }
+    .corner-br { bottom: 16px; right: 16px; border-left: none; border-top: none; }
+
+    /* Header & Title Block */
+    .book-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1.5px solid var(--border-gold-light);
+      position: relative;
+    }
+
+    .header-tag {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-burgundy);
+      margin-bottom: 1rem;
+      display: block;
+      font-weight: 700;
+    }
+
+    h1.book-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      color: var(--accent-burgundy);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    .book-subtitle {
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Victorian Decorative Rule */
+    .flourish-divider {
+      text-align: center;
+      margin: 5rem 0;
+      color: var(--border-gold);
+      font-size: 1.65rem;
+      letter-spacing: 0.5em;
+    }
+
+    /* Chapter Formatting */
+    .chapter {
+      margin-bottom: 3.5rem;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      color: var(--accent-burgundy);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--border-gold-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .chapter-subtitle {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: -1.2rem;
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+      text-indent: 0;
+    }
+
+    /* Paragraphs & Drop Caps */
+    p.story-paragraph {
+      margin-bottom: 1.6rem;
+      text-align: justify;
+      text-indent: 2em;
+      color: var(--text-ink);
+    }
+
+    p.story-paragraph.first-para {
+      text-indent: 0;
+    }
+
+    p.story-paragraph.first-para::first-letter {
+      font-family: var(--font-heading);
+      font-size: 4.0em;
+      float: left;
+      line-height: 0.8;
+      padding-top: 4px;
+      padding-right: 10px;
+      padding-bottom: 2px;
+      color: var(--accent-burgundy);
+      font-weight: 800;
+    }
+
+    /* Vocabulary Words Styling */
+    .vocab {
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      font-style: italic;
+    }
+
+    /* Dialogue Styling */
+    .character-dialogue {
+      margin: 1.5rem 0;
+      padding: 1rem 1.4rem;
+      background: var(--bg-paper-dark);
+      border-left: 3.5px solid var(--border-gold);
+      color: var(--text-ink);
+    }
+
+    .character-name {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Key Definition Box */
+    .grammar-callout {
+      background: var(--bg-paper-dark);
+      border-left: 5px solid var(--accent-burgundy);
+      border-right: 3px solid var(--border-gold-light);
+      border-top: 3px solid var(--border-gold-light);
+      border-bottom: 3px solid var(--border-gold-light);
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+    }
+
+    .grammar-callout h3 {
+      font-family: var(--font-heading);
+      color: var(--accent-burgundy);
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .grammar-callout ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .grammar-callout li {
+      margin-bottom: 0.5rem;
+      color: var(--text-ink);
+    }
+
+    /* Math Key Equations & Number Line Callouts */
+    .math-callout {
+      background: var(--bg-paper-dark);
+      border-left: 5px solid var(--accent-burgundy);
+      border-right: 3px solid var(--border-gold-light);
+      border-top: 3px solid var(--border-gold-light);
+      border-bottom: 3px solid var(--border-gold-light);
+      padding: 1.2rem 1.6rem;
+      margin: 2rem 0;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* Stone Key Display Grid for Math Lessons */
+    .stone-display {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.5rem 0;
+    }
+
+    .rune-stone {
+      background: #e6dfcc;
+      border: 2px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.15);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .stone-padded {
+      background: #d8ceb5;
+      border-color: var(--accent-burgundy);
+    }
+
+    body.mode-eink .rune-stone {
+      background: #ffffff;
+      border: 2px solid #000000;
+      color: #000000;
+      box-shadow: none;
+    }
+
+    body.mode-eink .stone-padded {
+      background: #f0f0f0;
+      border: 2px solid #000000;
+    }
+
+    /* Study Cards & Concept Callout Boxes */
+    .study-box {
+      margin: 2rem 0;
+      padding: 1.5rem 1.8rem;
+      background-color: var(--bg-paper-dark);
+      border-left: 4px solid var(--accent-burgundy);
+      border-top: 1px solid var(--border-gold-light);
+      border-right: 1px solid var(--border-gold-light);
+      border-bottom: 1px solid var(--border-gold-light);
+      box-shadow: inset 0 0 15px rgba(197, 160, 89, 0.08);
+    }
+
+    .study-box h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .study-box p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-ink);
+      text-indent: 0;
+      margin-bottom: 0.8rem;
+    }
+
+    .study-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    body.mode-eink .study-box {
+      background: #f8f8f8;
+      border: 2px solid #000000 !important;
+      border-left: 6px solid #800000 !important;
+      box-shadow: none;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    body.mode-eink .study-box h3 {
+      color: #800000;
+    }
+
+    /* Multi-Column Feature / Story Arc Cards */
+    .arc-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 1.8rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .arc-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arc-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-gold);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      position: relative;
+    }
+
+    .arc-card-num {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border-gold-light);
+      padding-bottom: 0.3rem;
+    }
+
+    .arc-card-title {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .arc-card-desc {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .arc-card-badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+      color: var(--accent-burgundy);
+      background: var(--bg-paper-dark);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--border-gold-light);
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    body.mode-eink .arc-cards {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    body.mode-eink .arc-card {
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: none;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    body.mode-eink .arc-card-num {
+      color: #800000;
+      border-bottom: 1px solid #000000;
+    }
+
+    body.mode-eink .arc-card-title,
+    body.mode-eink .arc-card-desc {
+      color: #000000;
+    }
+
+    body.mode-eink .arc-card-badge {
+      background: #f0f0f0;
+      border: 1px solid #000000;
+      color: #000000;
+    }
+
+    /* Neo-Victorian Tables */
+    .structure-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 1rem;
+    }
+
+    .structure-table th {
+      font-family: var(--font-heading);
+      background-color: var(--bg-paper-dark);
+      color: var(--accent-burgundy);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-gold);
+      text-align: left;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .structure-table td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-gold-light);
+      background-color: var(--bg-paper);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .structure-table tr:nth-child(even) td {
+      background-color: var(--bg-paper-dark);
+    }
+
+    body.mode-eink .structure-table th {
+      background: #f0f0f0;
+      color: #000000;
+      border: 2px solid #000000;
+    }
+
+    body.mode-eink .structure-table td {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    body.mode-eink .structure-table tr:nth-child(even) td {
+      background: #f8f8f8;
+    }
+
+    /* Poetry Containers & Verse Formatting */
+    .poem-box {
+      margin: 2.5rem 0;
+      padding: 2.5rem 2rem;
+      background: var(--bg-paper-dark);
+      border: 2px solid var(--border-gold);
+      box-shadow: inset 0 0 25px rgba(122, 28, 28, 0.04);
+      position: relative;
+    }
+
+    .poem-box-header {
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .poem-author {
+      text-align: center;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-gold-light);
+      padding-bottom: 1rem;
+    }
+
+    .poem-stanza {
+      margin-bottom: 2.2rem;
+      padding-left: 8%;
+    }
+
+    .poem-stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-stanza-num {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--accent-burgundy);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.1em;
+      text-align: left;
+    }
+
+    .poem-line {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--text-ink);
+      text-align: left;
+    }
+
+    .poem-line.indent {
+      padding-left: 1.8rem;
+    }
+
+    .poem-line.indent-extra {
+      padding-left: 3.6rem;
+      font-weight: 600;
+    }
+
+    .rhyme-token {
+      background-color: rgba(197, 160, 89, 0.22);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+
+    .echo-token {
+      background-color: rgba(122, 28, 28, 0.1);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      font-style: italic;
+    }
+
+    body.mode-eink .poem-box {
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: none;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+      -webkit-column-break-inside: auto !important;
+    }
+
+    body.mode-eink .poem-stanza {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    body.mode-eink .poem-box-header {
+      color: #800000;
+    }
+
+    body.mode-eink .poem-author {
+      color: #000000;
+      border-bottom: 1px solid #000000;
+    }
+
+    body.mode-eink .poem-stanza-num {
+      color: #800000;
+    }
+
+    body.mode-eink .poem-line {
+      color: #000000;
+    }
+
+    body.mode-eink .rhyme-token {
+      background: none;
+      color: #000000;
+      border: none;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    body.mode-eink .echo-token {
+      background: none;
+      color: #000000;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    /* Scholar Summary Cards */
+    .summary-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-gold);
+      padding: 1.8rem 2rem;
+      margin: 2.5rem 0;
+      position: relative;
+    }
+
+    .summary-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--accent-burgundy);
+      text-align: center;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid var(--border-gold-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .summary-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .summary-list li {
+      margin-bottom: 0.9rem;
+      padding-left: 1.8rem;
+      position: relative;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .summary-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-burgundy);
+      font-size: 0.9rem;
+      top: 2px;
+    }
+
+    .summary-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    body.mode-eink .summary-card {
+      background: #ffffff;
+      border: 2px solid #000000;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      -webkit-column-break-inside: avoid !important;
+    }
+
+    body.mode-eink .summary-title {
+      color: #800000;
+      border-bottom: 1px solid #000000;
+    }
+
+    body.mode-eink .summary-list li {
+      color: #000000;
+    }
+
+    body.mode-eink .summary-list li::before {
+      color: #000000;
+    }
+
+    /* Book Plate Illustrations */
+    .book-plate {
+      margin: 3rem 0;
+      text-align: center;
+      background: var(--bg-paper-dark);
+      border: 1.5px solid var(--border-gold);
+      padding: 12px;
+      box-shadow: var(--plate-box-shadow);
+    }
+
+    .book-plate img {
+      max-width: 100%;
+      height: auto;
+      max-height: 480px;
+      border: 1.5px solid var(--border-gold-light);
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .book-plate figcaption {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       Stylus Exercise Worksheet & Dictation Styling
+       ========================================================= */
+    .exercise-section {
+      margin: 3.5rem 0;
+    }
+
+    .exercise-heading {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border-gold-light);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .exercise-instructions {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* Word Bank Box */
+    .word-bank-box {
+      background: var(--bg-paper-dark);
+      border: 2px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0 2.5rem 0;
+      box-shadow: inset 0 0 12px rgba(197, 160, 89, 0.12);
+    }
+
+    .word-bank-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      text-align: center;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-gold-light);
+      padding-bottom: 0.4rem;
+    }
+
+    .word-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.9rem 1.2rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--text-ink);
+    }
+
+    .word-bank-item {
+      padding: 0.4rem 0.8rem;
+      border: 1px dashed var(--border-gold);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.02em;
+    }
+
+    /* Dictation Exercise Items (Inline Single Line with Audio Icon) */
+    .dictation-list {
+      display: block;
+      margin: 1.6rem 0;
+    }
+
+    .dictation-item {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.2rem;
+      width: 100%;
+      margin-bottom: 1.4rem;
+      break-inside: avoid;
+    }
+
+    .dictation-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .dictation-num {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      min-width: 1.8rem;
+      line-height: 1;
+      padding-bottom: 12px;
+    }
+
+    /* Audio Play Button (Icon Only, Inline Playback) */
+    .audio-play-btn,
+    .audio-prompt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-burgundy);
+      background: var(--bg-paper-dark);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0;
+      text-decoration: none;
+      box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    .audio-play-btn:hover,
+    .audio-prompt-btn:hover {
+      background: var(--border-gold-light);
+      color: #1a1410;
+      transform: scale(1.08);
+    }
+
+    .audio-play-btn:active,
+    .audio-play-btn.is-playing,
+    .audio-prompt-btn:active,
+    .audio-prompt-btn.is-playing {
+      background: var(--accent-burgundy);
+      color: #ffffff;
+      border-color: var(--accent-burgundy);
+    }
+
+    .audio-play-btn svg,
+    .audio-prompt-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Spacious Stylus Writing Lines (+15% vertical penmanship baselines) */
+    .stylus-writing-area {
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .stylus-line {
+      height: 60px;
+      border-bottom: 2px solid var(--border-gold);
+      width: 100%;
+      position: relative;
+    }
+
+    .stylus-line.inline-line {
+      flex-grow: 1;
+      height: 58px;
+    }
+
+    .stylus-line-double {
+      height: 60px;
+      border-bottom: 2px solid var(--border-gold);
+      width: 100%;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .stylus-line-label {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-muted);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Definition Matching Items */
+    .matching-list {
+      display: block;
+      margin: 1.6rem 0;
+    }
+
+    .matching-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      break-inside: avoid;
+    }
+
+    .matching-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .stylus-bracket-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      height: 56px;
+      border-bottom: 2px solid var(--border-gold);
+      margin-right: 0.8rem;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .stylus-bracket-blank.short {
+      min-width: 80px;
+    }
+
+    .matching-text {
+      flex-grow: 1;
+      padding-top: 6px;
+      color: var(--text-ink);
+    }
+
+    .matching-text strong {
+      color: var(--accent-burgundy);
+    }
+
+    /* Morphology & Root Analysis */
+    .morphology-item {
+      margin-bottom: 2.2rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .morphology-question {
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* E-Ink High Contrast & Spacing Adjustments */
+    body.mode-eink .exercise-heading {
+      color: #800000;
+      border-bottom: 2px solid #000000;
+      margin-top: 1rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.4rem;
+    }
+
+    body.mode-eink .exercise-instructions {
+      color: #000000;
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    body.mode-eink .word-bank-box {
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: none;
+      margin: 1.2rem 0 1.4rem 0;
+      padding: 1.2rem 1.6rem;
+    }
+
+    body.mode-eink .word-bank-title {
+      color: #800000;
+      border-bottom: 1px solid #000000;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.3rem;
+    }
+
+    body.mode-eink .word-bank-item {
+      border: 1px solid #000000;
+      background: transparent;
+      color: #000000;
+    }
+
+    body.mode-eink .dictation-list,
+    body.mode-eink .matching-list {
+      margin: 1.2rem 0;
+    }
+
+    body.mode-eink .dictation-item,
+    body.mode-eink .matching-item {
+      margin-bottom: 1.2rem;
+    }
+
+    body.mode-eink .morphology-item {
+      margin-bottom: 1.4rem;
+    }
+
+    body.mode-eink .dictation-num {
+      color: #800000;
+    }
+
+    body.mode-eink .audio-play-btn,
+    body.mode-eink .audio-prompt-btn {
+      background: #ffffff;
+      border: 2px solid #000000;
+      color: #000000;
+      box-shadow: none;
+    }
+
+    body.mode-eink .audio-play-btn:hover,
+    body.mode-eink .audio-play-btn:active,
+    body.mode-eink .audio-play-btn.is-playing,
+    body.mode-eink .audio-prompt-btn:hover,
+    body.mode-eink .audio-prompt-btn:active,
+    body.mode-eink .audio-prompt-btn.is-playing {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    body.mode-eink .stylus-line,
+    body.mode-eink .stylus-line.inline-line,
+    body.mode-eink .stylus-line-double {
+      border-bottom: 2px solid #000000;
+    }
+
+    body.mode-eink .stylus-bracket-blank {
+      border-bottom: 2px solid #000000;
+      background: transparent;
+    }
+
+    body.mode-eink .stylus-line-label {
+      color: #000000;
+      opacity: 0.8;
+    }
+
+    /* Bottom Page Bar & Navigation Controls */
+    .eink-page-bar {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      border-top: 1.5px solid var(--border-gold);
+      padding: 0 16px;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 1001;
+      box-sizing: border-box;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    body.mode-eink .eink-page-bar {
+      display: flex;
+      background: #ffffff;
+      color: #000000;
+      border-top: 2px solid #000000;
+      box-shadow: none;
+    }
+
+    .eink-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eink-bar-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--accent-burgundy);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      min-width: 34px;
+      min-height: 34px;
+      line-height: 1;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 1002;
+      transition: all 0.2s ease;
+    }
+
+    .eink-bar-btn:hover {
+      background: rgba(197, 160, 89, 0.18);
+      border-color: var(--border-gold-light);
+    }
+
+    .eink-bar-btn:active {
+      opacity: 0.6;
+    }
+
+    .eink-bar-btn svg.eink-icon {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-burgundy);
+      fill: none;
+      display: block;
+      transition: stroke 0.2s ease;
+    }
+
+    body.mode-eink .eink-bar-btn {
+      color: #000000;
+      border: 1.5px solid transparent;
+    }
+
+    body.mode-eink .eink-bar-btn svg.eink-icon {
+      stroke: #000000 !important;
+    }
+
+    body.mode-eink .eink-bar-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    body.mode-eink .eink-bar-btn:hover svg.eink-icon {
+      stroke: #ffffff !important;
+    }
+
+    /* Upward Arrow Submit Button & States */
+    .eink-bar-submit {
+      display: none;
+    }
+
+    .eink-bar-submit.is-visible {
+      display: inline-flex;
+    }
+
+    .eink-bar-submit.is-submitting {
+      opacity: 0.6;
+      cursor: wait;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.4; }
+      to { opacity: 0.9; }
+    }
+
+    .eink-bar-submit.is-submitted {
+      color: #2e7d32;
+      border-color: #2e7d32;
+      background: rgba(46, 125, 50, 0.12);
+      cursor: default;
+    }
+
+    .eink-bar-submit.is-submitted svg.eink-icon {
+      stroke: #2e7d32 !important;
+    }
+
+    body.mode-eink .eink-bar-submit.is-submitted {
+      color: #000000;
+      border: 2px solid #000000;
+      background: #e0e0e0;
+    }
+
+    body.mode-eink .eink-bar-submit.is-submitted svg.eink-icon {
+      stroke: #000000 !important;
+    }
+
+    /* Book Footer */
+    .book-footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1.5px solid var(--border-gold-light);
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    #eink-page-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    /* Tap Zone Indicators for E-Ink Mode (Top Corners: 12% width, 20% height) */
+    .eink-tap-zone {
+      display: none;
+      position: fixed;
+      top: 0;
+      height: 20%;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    body.mode-eink .eink-tap-zone {
+      display: block;
+    }
+
+    .eink-tap-left {
+      left: 0;
+      width: 12%;
+    }
+
+    .eink-tap-right {
+      right: 0;
+      width: 12%;
+    }
+  
+    /* === Book Report Guide Custom Components (Screen + Print) === */
+    .guide-intro-box {
+      background: #f5efe0;
+      border: 2px solid var(--border-gold);
+      border-left: 6px solid var(--accent-burgundy);
+      padding: 1.15rem 1.4rem;
+      margin: 1rem 0 1.4rem 0;
+      break-inside: avoid;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0 1.3rem 0;
+    }
+
+    .blueprint-card {
+      background: #fbf8f0;
+      border: 1.5px solid var(--border-gold);
+      border-left: 5px solid var(--accent-burgundy);
+      padding: 0.8rem 1.1rem;
+      break-inside: avoid;
+    }
+
+    .blueprint-card-header {
+      font-family: var(--font-heading);
+      font-size: 0.95em;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .blueprint-card p {
+      margin: 0;
+      text-indent: 0;
+      line-height: 1.55;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin: 1rem 0 1.3rem 0;
+    }
+
+    .spotlight-card {
+      background: #fbf8f0;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 3px;
+      padding: 0.85rem 1.1rem;
+      break-inside: avoid;
+    }
+
+    .spotlight-title {
+      font-family: var(--font-heading);
+      font-size: 0.96em;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      border-bottom: 1px solid var(--border-gold-light);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .spotlight-card p {
+      margin: 0.25rem 0;
+      text-indent: 0;
+      line-height: 1.52;
+    }
+
+    .before-after {
+      background: #f3ecda;
+      border-left: 3px solid var(--border-gold);
+      padding: 0.45rem 0.75rem;
+      margin: 0.45rem 0;
+      font-size: 0.94em;
+      line-height: 1.48;
+    }
+
+    .trick-line {
+      margin-top: 0.4rem !important;
+      font-style: italic;
+      color: #3d2c20;
+    }
+
+    .spell-pairs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.25rem 1.2rem;
+      margin: 0.45rem 0;
+      padding-left: 1.1rem;
+      font-size: 0.94em;
+      line-height: 1.45;
+    }
+
+    .model-report-header {
+      text-align: center;
+      border-top: 2px double var(--border-gold);
+      border-bottom: 2px double var(--border-gold);
+      padding: 0.65rem 1rem;
+      margin: 0.8rem 0 1rem 0;
+      background: #fbf8f0;
+      break-inside: avoid;
+    }
+
+    .model-report-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15em;
+      color: var(--text-ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .model-report-meta {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.92em;
+    }
+
+    .annotated-block {
+      margin-bottom: 0.95rem;
+      break-inside: avoid;
+    }
+
+    .annotated-para {
+      background: #ffffff;
+      border: 1.5px solid #d8c8a8;
+      border-left: 4px solid #3c2a1e;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.3rem;
+      line-height: 1.62;
+      text-indent: 1.6em;
+      text-align: justify;
+    }
+
+    .para-tag {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--accent-burgundy);
+      padding: 0.1rem 0.5rem;
+      border-radius: 2px;
+      margin-right: 0.5rem;
+      text-indent: 0;
+      vertical-align: middle;
+    }
+
+    .craft-note {
+      background: #f5efe0;
+      border-left: 4px solid var(--border-gold);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.88em;
+      line-height: 1.45;
+      color: #3c2b1e;
+    }
+
+    .craft-note strong {
+      color: var(--accent-burgundy);
+    }
+
+    .chapter-map-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.1rem 0;
+      font-size: 0.92em;
+      break-inside: avoid;
+    }
+
+    .chapter-map-table th,
+    .chapter-map-table td {
+      border: 1.25px solid var(--border-gold);
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .chapter-map-table th {
+      background: #f2e8d2;
+      font-family: var(--font-heading);
+      font-size: 0.88em;
+      color: var(--accent-burgundy);
+    }
+
+    .word-bank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      background: #fbf8f0;
+      border: 1.5px solid var(--border-gold);
+      padding: 0.75rem 1rem;
+      margin: 0.8rem 0 1rem 0;
+      font-size: 0.92em;
+      line-height: 1.5;
+      text-align: left;
+      break-inside: avoid;
+    }
+
+    .word-bank-grid h4 {
+      font-family: var(--font-heading);
+      font-size: 0.9em;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.25rem;
+      text-align: left;
+    }
+
+    /* === Printable Outline & Checklist Sheet === */
+    .worksheet-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border-bottom: 2px solid #2b1f17;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.95em;
+    }
+
+    .tense-choice-bar {
+      background: #f5efe0;
+      border: 1.5px solid #2b1f17;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.95em;
+      break-inside: avoid;
+    }
+
+    .outline-box {
+      border: 1.25px solid #8c7355;
+      padding: 0.6rem 0.85rem 0.7rem 0.85rem;
+      margin-bottom: 0.75rem;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .outline-box-title {
+      font-family: var(--font-heading);
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      margin-bottom: 0.15rem;
+    }
+
+    .outline-prompt {
+      font-size: 0.86em;
+      font-style: italic;
+      color: #4a3a2e;
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .write-line {
+      height: 28px;
+      border-bottom: 1.2px solid #5c4a3e;
+      margin-bottom: 4px;
+      width: 100%;
+    }
+
+    .checklist-panel {
+      border: 2px solid #2b1f17;
+      padding: 0.8rem 1rem;
+      background: #ffffff;
+      margin-top: 0.75rem;
+      break-inside: avoid;
+    }
+
+    .checklist-pass {
+      margin-bottom: 0.65rem;
+      break-inside: avoid;
+    }
+
+    .checklist-pass:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-pass-title {
+      font-family: var(--font-heading);
+      font-size: 0.88em;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      border-bottom: 1px solid #d8c8a8;
+      padding-bottom: 0.15rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .check-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.55rem;
+      margin-bottom: 0.28rem;
+      line-height: 1.42;
+      font-size: 0.92em;
+    }
+
+    .check-box-sym {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.05em;
+      line-height: 1.35;
+    }
+
+    .print-page-break {
+      margin-top: 1.5rem;
+    }
+
+    /* Compact bookplate sizing so illustrations fit gracefully with text */
+    figure.book-plate.guide-plate {
+      margin: 1rem auto;
+      max-width: 82%;
+      padding: 0.6rem;
+      background: #fdfaf2;
+      border: 1.5px solid var(--border-gold);
+      break-inside: avoid;
+      float: none !important;
+      width: auto !important;
+    }
+
+    figure.book-plate.guide-plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    figure.book-plate.guide-plate figcaption.plate-caption {
+      font-size: 0.86em;
+      line-height: 1.4;
+      margin-top: 0.45rem;
+      text-align: center;
+    }
+
+    /* === Dedicated Print Stylesheet (US Letter, High-Clarity Ink) === */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.5in 0.58in 0.55in 0.58in;
+      }
+
+      html {
+        font-size: 100% !important;
+      }
+
+      html, body, body.mode-eink {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #14100c !important;
+        font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif !important;
+        font-size: 11pt !important;
+        font-weight: 400 !important;
+        line-height: 1.45 !important;
+        height: auto !important;
+        width: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body.mode-eink::after,
+      .mode-toggle-container,
+      #mode-toggle-btn,
+      .eink-tap-zone,
+      .eink-page-bar,
+      .corner-flourish {
+        display: none !important;
+      }
+
+      article.book-page,
+      body.mode-eink .book-page {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        column-width: auto !important;
+        column-count: auto !important;
+        columns: auto !important;
+        column-gap: normal !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      body.mode-eink .book-header,
+      body.mode-eink .chapter,
+      body.mode-eink .exercise-section,
+      body.mode-eink .flourish-divider,
+      body.mode-eink figure.book-plate,
+      body.mode-eink .book-footer {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      body.mode-eink .grammar-callout,
+      .grammar-callout {
+        padding: 0.6rem 0.95rem !important;
+        margin: 0.6rem 0 !important;
+        background: #faf6eb !important;
+        border: 1.25px solid #8c6d3f !important;
+        border-left: 4.5px solid #7a1c1c !important;
+        font-size: 10pt !important;
+        line-height: 1.42 !important;
+        text-align: left !important;
+      }
+
+      body.mode-eink .grammar-callout h3,
+      .grammar-callout h3 {
+        font-size: 10.8pt !important;
+        margin-bottom: 0.3rem !important;
+        color: #7a1c1c !important;
+        text-align: left !important;
+      }
+
+      body.mode-eink .grammar-callout ul,
+      .grammar-callout ul {
+        padding-left: 1.2rem !important;
+        margin: 0 !important;
+      }
+
+      body.mode-eink .grammar-callout li,
+      .grammar-callout li {
+        font-size: 9.8pt !important;
+        line-height: 1.38 !important;
+        margin-bottom: 0.22rem !important;
+      }
+
+      .book-header {
+        border-bottom: 2px double #7a1c1c !important;
+        padding-bottom: 0.4rem !important;
+        margin-bottom: 0.55rem !important;
+      }
+
+      .header-tag {
+        font-size: 8.2pt !important;
+        letter-spacing: 0.12em !important;
+        color: #7a1c1c !important;
+        margin-bottom: 0.12rem !important;
+      }
+
+      .book-title {
+        font-size: 19pt !important;
+        line-height: 1.12 !important;
+        margin-bottom: 0.18rem !important;
+        color: #14100c !important;
+      }
+
+      .book-subtitle {
+        font-size: 10.8pt !important;
+        color: #4a3a2e !important;
+        margin-bottom: 0 !important;
+      }
+
+      h2.chapter-heading {
+        font-size: 12.8pt !important;
+        color: #7a1c1c !important;
+        border-bottom: 1px solid #c5a059 !important;
+        padding-bottom: 0.18rem !important;
+        margin-top: 0.45rem !important;
+        margin-bottom: 0.45rem !important;
+        text-align: left !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      p.story-paragraph {
+        margin-bottom: 0.45rem !important;
+        text-indent: 1.4em !important;
+        font-size: 10.6pt !important;
+        line-height: 1.42 !important;
+      }
+
+      p.story-paragraph.first-para {
+        text-indent: 0 !important;
+      }
+
+      p.story-paragraph.first-para::first-letter {
+        font-size: 2.4em !important;
+        line-height: 0.85 !important;
+        padding-right: 0.08em !important;
+        padding-top: 0.04em !important;
+        color: #7a1c1c !important;
+      }
+
+      .flourish-divider {
+        margin: 0.45rem 0 !important;
+        font-size: 10pt !important;
+        color: #8c6d3f !important;
+      }
+
+      body.mode-eink section.print-page-break,
+      body.mode-eink .chapter.print-page-break,
+      section.print-page-break,
+      .print-page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-top: 0 !important;
+      }
+
+      figure.book-plate.guide-plate {
+        max-width: 64% !important;
+        margin: 0.42rem auto !important;
+        padding: 0.3rem 0.4rem !important;
+        border: 1.25px solid #8c6d3f !important;
+        background: #fdfbf6 !important;
+      }
+
+      figure.book-plate.guide-plate img {
+        max-height: 1.95in !important;
+      }
+
+      figure.book-plate.guide-plate figcaption.plate-caption {
+        font-size: 8.8pt !important;
+        margin-top: 0.25rem !important;
+      }
+
+      .blueprint-grid {
+        gap: 0.36rem !important;
+        margin: 0.42rem 0 0.4rem 0 !important;
+      }
+
+      .blueprint-card {
+        padding: 0.38rem 0.68rem !important;
+        border: 1px solid #b59457 !important;
+        border-left: 4px solid #7a1c1c !important;
+        background: #fcfaf4 !important;
+      }
+
+      .blueprint-card-header {
+        font-size: 9.6pt !important;
+        margin-bottom: 0.08rem !important;
+      }
+
+      .blueprint-card p {
+        font-size: 9.8pt !important;
+        line-height: 1.34 !important;
+      }
+
+      .spotlight-grid {
+        gap: 0.28rem !important;
+        margin: 0.3rem 0 !important;
+      }
+
+      .spotlight-card {
+        padding: 0.34rem 0.65rem !important;
+        border: 1px solid #b59457 !important;
+        background: #fcfaf4 !important;
+      }
+
+      .spotlight-title {
+        font-size: 9.5pt !important;
+        margin-bottom: 0.14rem !important;
+        padding-bottom: 0.1rem !important;
+      }
+
+      .spotlight-card p {
+        font-size: 9.15pt !important;
+        line-height: 1.28 !important;
+        margin: 0.08rem 0 !important;
+      }
+
+      .before-after {
+        padding: 0.22rem 0.5rem !important;
+        margin: 0.16rem 0 !important;
+        font-size: 8.9pt !important;
+        line-height: 1.28 !important;
+        background: #f5efe0 !important;
+      }
+
+      .spell-pairs {
+        font-size: 8.9pt !important;
+        line-height: 1.24 !important;
+        margin: 0.14rem 0 !important;
+      }
+
+      .model-report-header {
+        padding: 0.38rem 0.75rem !important;
+        margin: 0.42rem 0 0.5rem 0 !important;
+      }
+
+      .model-report-header h3 {
+        font-size: 11.5pt !important;
+      }
+
+      .annotated-block {
+        margin-bottom: 0.52rem !important;
+      }
+
+      .annotated-para {
+        padding: 0.48rem 0.75rem !important;
+        font-size: 10.3pt !important;
+        line-height: 1.44 !important;
+        margin-bottom: 0.2rem !important;
+        border: 1px solid #bfa980 !important;
+        border-left: 3.5px solid #2b1f17 !important;
+      }
+
+      .craft-note {
+        padding: 0.28rem 0.65rem !important;
+        font-size: 9.2pt !important;
+        line-height: 1.35 !important;
+        background: #f6f1e4 !important;
+      }
+
+      .chapter-map-table {
+        font-size: 9.8pt !important;
+        margin: 0.45rem 0 0.6rem 0 !important;
+      }
+
+      .chapter-map-table th,
+      .chapter-map-table td {
+        padding: 0.38rem 0.55rem !important;
+        border: 1px solid #8c6d3f !important;
+      }
+
+      .word-bank-grid {
+        padding: 0.55rem 0.8rem !important;
+        font-size: 9.7pt !important;
+        line-height: 1.42 !important;
+        margin: 0.5rem 0 0.65rem 0 !important;
+        text-align: left !important;
+      }
+
+      .tense-choice-bar {
+        padding: 0.45rem 0.75rem !important;
+        margin-bottom: 0.6rem !important;
+        font-size: 10pt !important;
+      }
+
+      .outline-box {
+        padding: 0.48rem 0.75rem 0.55rem 0.75rem !important;
+        margin-bottom: 0.55rem !important;
+      }
+
+      .outline-box-title {
+        font-size: 9.9pt !important;
+      }
+
+      .outline-prompt {
+        font-size: 9.1pt !important;
+        margin-bottom: 0.28rem !important;
+      }
+
+      .write-line {
+        height: 26px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .checklist-panel {
+        padding: 0.55rem 0.8rem !important;
+        margin-top: 0.5rem !important;
+      }
+
+      .checklist-pass {
+        margin-bottom: 0.45rem !important;
+      }
+
+      .checklist-pass-title {
+        font-size: 9.6pt !important;
+      }
+
+      .check-list li {
+        font-size: 9.6pt !important;
+        line-height: 1.34 !important;
+        margin-bottom: 0.2rem !important;
+      }
+
+      .book-footer {
+        margin-top: 0.8rem !important;
+        padding-top: 0.4rem !important;
+        border-top: 1px solid #c5a059 !important;
+        font-size: 8.5pt !important;
+        color: #5c4a3e !important;
+        text-align: center !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <article class="book-page">
+    <div class="mode-toggle-container">
+      <button id="mode-toggle-btn" class="mode-toggle-btn" type="button">📜 Switch to Classic LCD</button>
+    </div>
+
+    <!-- Filigree Corners -->
+    <div class="corner-flourish corner-tl"></div>
+    <div class="corner-flourish corner-tr"></div>
+    <div class="corner-flourish corner-bl"></div>
+    <div class="corner-flourish corner-br"></div>
+
+    <!-- Title Block -->
+    <header class="book-header">
+      <span class="header-tag">Week 11 • Day 2 — Literature (The Call of the Wild)</span>
+      <h1 class="book-title">Writing Your Fifth-Grade Book Report</h1>
+      <p class="book-subtitle">A Reader's Guide, Personal Focus Checklist, Model Example, and Planning Outline for The Call of the Wild</p>
+    </header>
+
+    <!-- ==================== PAGE 1: WELCOME & THE 5-PARAGRAPH BLUEPRINT ==================== -->
+    <section class="chapter">
+      <h2 class="chapter-heading">Part I — From Chapter Summaries to a Fifth-Grade Book Report</h2>
+
+      <p class="story-paragraph first-para">
+        Congratulations on finishing Jack London's classic adventure novel, <em>The Call of the Wild</em>! Your chapter-by-chapter summaries showed strong reading comprehension: you accurately followed Buck from Judge Miller's sunny California estate all the way through the frozen Yukon trails, his loyalty to John Thornton, and his final decision to join the wolf pack.
+      </p>
+
+      <p class="story-paragraph">
+        Now it is time for the next step: turning those seven chapter notes into a polished, fifth-grade <strong>book report</strong>. A book report is different from chapter summaries. Chapter summaries are quick notes you take <em>while reading</em> to remember what happened. A book report is a smooth, five-paragraph essay written for a reader who has <em>not</em> read the book yet. Instead of listing "In Chapter 1… In Chapter 2…," you weave the biggest events together, explain how the main character changes, and share your own thoughtful opinion.
+      </p>
+
+      <figure class="book-plate guide-plate">
+        <img src="../../assets/illustrations/lit_w11_rama_lama_book_report_study.jpg" alt="Rama Lama seated at an oak writing desk by a warm hearth with chapter summary notes, an open notebook, a beeswax candle, and two classic cloth-bound novels.">
+        <figcaption class="plate-caption">
+          <span class="plate-number">Plate I &mdash;</span>
+          Rama Lama arranges his chapter summary cards beside his open notebook, ready to craft a clear, well-structured book report.
+        </figcaption>
+      </figure>
+
+      <div class="blueprint-grid">
+        <div class="blueprint-card">
+          <div class="blueprint-card-header">Paragraph 1 &bull; Introduction &amp; Hook</div>
+          <p>Grab your reader's attention with an interesting opening sentence. Name the <strong>book title</strong> (underlined when handwritten, italicized when typed), the <strong>author</strong>, the main <strong>setting</strong>, and the main character (<span class="vocab">protagonist</span>). Keep it inviting—save the ending for later!</p>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="blueprint-card-header">Paragraph 2 &bull; Setting &amp; Key Characters</div>
+          <p>Describe <em>where</em> and <em>when</em> the story takes place. Introduce the <span class="vocab">protagonist</span> (what is this character like at the start?) along with two or three important <strong>supporting characters</strong> or <span class="vocab">antagonists</span> (people, creatures, or forces working against the hero).</p>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="blueprint-card-header">Paragraph 3 &bull; Plot Summary (Beginning, Middle &amp; Turning Point)</div>
+          <p>Use your chapter summaries to retell the main <span class="vocab">conflict</span> in chronological order: how the problem starts, the biggest challenges along the way, and the major turning point. Focus on the <em>most important</em> events and show <strong>cause and effect</strong> (why one event causes the next).</p>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="blueprint-card-header">Paragraph 4 &bull; Theme &amp; Character Change</div>
+          <p>Step back and look at the bigger picture. How has the main character changed from the first chapter to the last? What <span class="vocab">theme</span>—or central idea about life, loyalty, courage, or nature—does the author want the reader to think about?</p>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="blueprint-card-header">Paragraph 5 &bull; Personal Opinion &amp; Recommendation</div>
+          <p>Share your honest review of the book! Tell whether you enjoyed it and give <strong>one or two specific reasons</strong> or favorite scenes to back up your opinion. Close by saying what kind of reader would enjoy this book.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SIX PERSONAL WRITING GOALS ==================== -->
+    <section class="chapter print-page-break">
+      <h2 class="chapter-heading">Part II — Your Six Personal Writing Goals</h2>
+
+      <p class="story-paragraph first-para">
+        Your recent literature and writing evaluations show that you already excel at understanding stories, putting events in chronological order, and capturing the main plot points. To make your <em>Call of the Wild</em> book report truly shine, focus on these <strong>six habits</strong> drawn directly from your graded work:
+      </p>
+
+      <div class="spotlight-grid">
+        <div class="spotlight-card">
+          <div class="spotlight-title">1. Pick One Verb Tense—and Stick With It!</div>
+          <p>In a book report, <strong>either present tense or past tense is fine</strong>—you get to choose! However, once you pick one, keep <em>every</em> verb in that same tense from the first sentence to the last. Do not switch back and forth mid-paragraph.</p>
+          <div class="before-after">
+            <strong>Mixed (Watch Out):</strong> Buck <em>goes</em> on the trail to Dawson. On the way back, Buck <em>killed</em> Spitz.<br>
+            <strong>Consistent Present:</strong> Buck <em>goes</em> on the trail to Dawson. On the way back, Buck <em>defeats</em> Spitz.<br>
+            <strong>Consistent Past:</strong> Buck <em>went</em> on the trail to Dawson. On the way back, Buck <em>defeated</em> Spitz.
+          </div>
+          <p class="trick-line">Self-Check Trick: Point to every action verb in each paragraph and ask, "Are these all happening NOW, or did they all happen BEFORE?"</p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-title">2. Slow Down for Spelling &amp; Tricky Look-Alikes</div>
+          <p>Most spelling slips happen when writing fast and spelling by ear. Watch closely for double letters, silent letters, and short look-alike words that showed up in your recent summaries:</p>
+          <ul class="spell-pairs">
+            <li><strong>learns</strong> (not <em>learnes</em>) &bull; <strong>cliff</strong> (not <em>clif</em>)</li>
+            <li><strong>trouble</strong> (not <em>troble</em>) &bull; <strong>move</strong> (not <em>moove</em>)</li>
+            <li><strong>rescues</strong> (not <em>rescuse</em>) &bull; <strong>thousand</strong> (not <em>thousend</em>)</li>
+            <li><strong>instead</strong> (not <em>insted</em>) &bull; <strong>valley</strong> (not <em>vally</em>)</li>
+            <li><strong>follows / followed</strong> (not <em>fallows</em>) &bull; <strong>quarreling</strong> (not <em>quarling</em>)</li>
+            <li><strong>off</strong> vs. <strong>of</strong> (<em>jump <u>off</u> a cliff</em>) &bull; <strong>from</strong> vs. <strong>frame</strong></li>
+            <li><strong>lose</strong> vs. <strong>loose</strong> &bull; <strong>its</strong> (belongs to it) vs. <strong>it's</strong> (it is)</li>
+            <li><strong>journey</strong> (not <em>jurny</em>) &bull; <strong>village</strong> (not <em>villige</em>)</li>
+          </ul>
+          <p class="trick-line">Self-Check Trick: Proofread your finished draft backward, word by word, from the last word to the first so your eyes inspect every single spelling.</p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-title">3. Capitalize Every Proper Name &amp; Book Title</div>
+          <p>Always capitalize specific character names, place names, and major words in titles—even in the middle of a sentence or at the top of a new page! Leave ordinary nouns lowercase unless they begin a sentence.</p>
+          <div class="before-after">
+            <strong>Needs Fixing:</strong> For the first time <em>buck</em> feels love in the <em>yukon</em>.<br>
+            <strong>Polished:</strong> For the first time, <strong>Buck</strong> feels love in the <strong>Yukon</strong>.
+          </div>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-title">4. Remember the Apostrophe for Possession ("Who Owns It?")</div>
+          <p>When a person, animal, or group owns something, add a <span class="vocab">possessive apostrophe</span> (<strong>'s</strong> for one owner, or <strong>s'</strong> after a plural ending in <em>s</em>).</p>
+          <div class="before-after">
+            <strong>Needs Fixing:</strong> <em>Merlins</em> magic &bull; the <em>dragons</em> pearl &bull; <em>Thorntons</em> camp &bull; the <em>twins</em> grandfather<br>
+            <strong>Polished:</strong> <strong>Merlin's</strong> magic &bull; the <strong>dragon's</strong> pearl &bull; <strong>Thornton's</strong> camp &bull; the <strong>twins'</strong> grandfather
+          </div>
+          <p class="trick-line">Self-Check Trick: Whenever a word ending in -s comes right before another noun, ask: "Does the first word own the second word?" If yes, add the apostrophe!</p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-title">5. Complete Sentences, End Punctuation &amp; Commas (Read Aloud!)</div>
+          <p>Every sentence must express a complete thought, include all its small connecting words, and finish with end punctuation (<strong>.</strong>, <strong>?</strong>, or <strong>!</strong>). Add a <strong>comma</strong> after introductory phrases (<em>"At first," "After a long winter,"</em>) and before <em>and</em>, <em>but</em>, or <em>so</em> when joining two complete sentences.</p>
+          <div class="before-after">
+            <strong>Needs Fixing:</strong> Because of that the dogs grew weak and two of them died<br>
+            <strong>Polished:</strong> Because of that<strong>,</strong> the dogs grew weak<strong>,</strong> and two of them died<strong>.</strong>
+          </div>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-title">6. Connect Events With Cause &amp; Effect—and Be Specific</div>
+          <p>Avoid stringing unrelated events together with "and … and … then …" in one sentence. Use cause-and-effect words—<strong>because, so, when, after, although, as a result</strong>—and trade vague phrases (<em>"very mean," "much nicer"</em>) for vivid, accurate details.</p>
+          <div class="before-after">
+            <strong>Chained:</strong> Buck refuses to move and a man rescues him and the rest fall through the ice.<br>
+            <strong>Connected:</strong> <strong>Because</strong> Buck senses thin ice ahead, he refuses to move<strong>;</strong> John Thornton rescues him just before the rest of the team plunges into the frozen river.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGES 3–4: ANNOTATED EXAMPLE BOOK REPORT ==================== -->
+    <section class="chapter print-page-break">
+      <h2 class="chapter-heading">Part III — Annotated Model Book Report</h2>
+
+      <p class="story-paragraph first-para">
+        Read this fifth-grade example book report on <em>Where the Mountain Meets the Moon</em>—a novel you recently read and summarized! Notice how it turns 48 short chapter summaries into five clear paragraphs, and study the shaded <strong>Writer's Craft Notes</strong> beneath each paragraph to see all six writing goals in action.
+      </p>
+
+      <figure class="book-plate guide-plate">
+        <img src="../../assets/illustrations/lit_w11_mountain_meets_moon_engraving.jpg" alt="Victorian bookplate engraving of Minli with her rice bowl and satchel walking beside a wingless emerald Chinese dragon toward a mist-wreathed mountain peak under a crescent moon.">
+        <figcaption class="plate-caption">
+          <span class="plate-number">Plate II &mdash;</span>
+          Minli and Dragon travel along the mountain trail toward Never-Ending Mountain beneath the crescent moon.
+        </figcaption>
+      </figure>
+
+      <div class="model-report-header">
+        <h3>A Journey of Kindness: A Book Report on <em>Where the Mountain Meets the Moon</em></h3>
+        <div class="model-report-meta">Model Book Report &bull; Author: Grace Lin &bull; Chosen Tense: Consistent Present Tense</div>
+      </div>
+
+      <div class="annotated-block">
+        <div class="annotated-para">
+          <span class="para-tag">Paragraph 1 &bull; Intro</span>
+          What would you ask if you could travel to the top of the world to meet the one person who knows every answer? In <em>Where the Mountain Meets the Moon</em> by Grace Lin, a brave young girl named Minli leaves her poor village at the foot of Fruitless Mountain to change her family's fortune. Blending Chinese folklore with a thrilling quest, this fantasy novel follows Minli as she searches for the Old Man of the Moon.
+        </div>
+        <div class="craft-note">
+          <strong>Writer's Craft Note:</strong> Opens with an engaging question (hook), names the italicized title and author, introduces the protagonist (<strong>Minli</strong>), capitalizes every proper noun (<strong>Grace Lin</strong>, <strong>Fruitless Mountain</strong>, <strong>Old Man of the Moon</strong>), uses a possessive apostrophe in <strong>family's fortune</strong>, and establishes <strong>present tense</strong> (<em>leaves, follows, searches</em>).
+        </div>
+      </div>
+
+      <div class="annotated-block">
+        <div class="annotated-para">
+          <span class="para-tag">Paragraph 2 &bull; Setting &amp; Characters</span>
+          The story takes place in a magical, ancient China filled with misty peaks, bustling walled cities, and hidden villages. Minli is cheerful, determined, and generous, and she loves listening to Ba's bedtime folktales, even though Ma sighs over their hard work and empty rice bowls. Early on her journey, Minli meets Dragon, a loyal, wingless friend who cannot fly. Together, they face dangers such as greedy monkeys and the cruel Green Tiger, while kind helpers like the King of the City of Bright Moonlight and the twins Da-A-Fu guide them along the way.
+        </div>
+        <div class="craft-note">
+          <strong>Writer's Craft Note:</strong> Paints the setting vividly without listing every location; contrasts the protagonist and supporting characters (<strong>Ba's</strong> stories—apostrophe!) with antagonists (the <strong>Green Tiger</strong>). Notice accurate spellings (<em>journey, villages</em>), commas after introductory phrases (<em>"Early on her journey," "Together,"</em>), and steady present tense (<em>takes, is, loves, sighs, meets, cannot, face, guide</em>).
+        </div>
+      </div>
+
+      <div class="annotated-block">
+        <div class="annotated-para">
+          <span class="para-tag">Paragraph 3 &bull; Plot Summary</span>
+          Minli's adventure begins when she buys a talking goldfish and releases it into the Jade River. Because she shows mercy to the fish, it tells her how to reach Never-Ending Mountain. After Minli rescues Dragon from tangled ropes, the two travel together so that Minli can ask how to bring wealth to her home and Dragon can ask why he cannot fly. Along the way, Minli helps a disguised beggar who turns out to be the King, and he rewards her with a secret "borrowed line" from the Book of Fortune. When the Green Tiger later injures Dragon, the village of Moon Rain heals him, and the twins lead the companions to the mountain's base. There, Minli weaves a bridge from kites and red thread, climbs alone to the peak, and learns that the Old Man of the Moon will answer only one question.
+        </div>
+        <div class="craft-note">
+          <strong>Writer's Craft Note:</strong> Combines 48 chapter summaries into <strong>one smooth paragraph</strong>! Look at the cause-and-effect bridges (<em>when, Because, After, so that, When</em>) instead of choppy "and… then…" chains. Watch the tricky spellings nailed cleanly (<em>beggar, borrowed, village</em>), possessive apostrophes (<strong>Minli's</strong>, <strong>mountain's</strong>), and commas in compound sentences (<em>"…to be the King, and he rewards…"</em>).
+        </div>
+      </div>
+
+      <div class="annotated-block">
+        <div class="annotated-para">
+          <span class="para-tag">Paragraph 4 &bull; Theme &amp; Character Change</span>
+          When the decisive moment arrives, Minli makes a selfless choice: she asks Dragon's question instead of her own. Because she discovers the stone hidden on Dragon's head, he finally rises into the sky and carries her home. Through this moment, Grace Lin shows that true wealth is not gold or jade, but gratitude, friendship, and putting others first. By the end of the novel, Minli and Ma both realize that their greatest treasure was already waiting in their own loving home, and even Fruitless Mountain turns lush and green.
+        </div>
+        <div class="craft-note">
+          <strong>Writer's Craft Note:</strong> Connects the climax directly to the <span class="vocab">theme</span> and explains how the characters change. Notice exact spelling of <strong>instead</strong> (not <em>insted</em>), possessive apostrophes (<strong>Dragon's question</strong>, <strong>Dragon's head</strong>), and consistent present tense for the story's action (<em>arrives, makes, asks, discovers, rises, carries, shows, realize, turns</em>; <em>"was already waiting"</em> naturally refers back to what was true before her trip).
+        </div>
+      </div>
+
+      <div class="annotated-block">
+        <div class="annotated-para">
+          <span class="para-tag">Paragraph 5 &bull; Opinion &amp; Recommendation</span>
+          I thoroughly enjoyed <em>Where the Mountain Meets the Moon</em> because its stories within stories fit together like pieces of a puzzle. My favorite part is when Minli gives up her own wish to help Dragon, since it proves how much she has grown during her quest. I recommend this book to anyone who loves magical adventures, clever riddles, and heartwarming tales about friendship.
+        </div>
+        <div class="craft-note">
+          <strong>Writer's Craft Note:</strong> States a clear personal opinion backed by <strong>two concrete reasons</strong> (the interlocking stories and Minli's selfless choice) and finishes with a tailored recommendation. Every sentence makes complete sense when read aloud and ends with crisp punctuation.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: YOUR GAME PLAN FOR THE CALL OF THE WILD ==================== -->
+    <section class="chapter print-page-break">
+      <h2 class="chapter-heading">Part IV — Your Game Plan for <em>The Call of the Wild</em></h2>
+
+      <p class="story-paragraph first-para">
+        Now it is your turn! Keep your graded Chapter 1–7 summaries of <em>The Call of the Wild</em> right beside you. Use the map below to group your chapter notes into the five paragraphs of your book report, and keep the <strong>Spell-Check Bank</strong> handy while you draft and proofread.
+      </p>
+
+      <table class="chapter-map-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Report Paragraph</th>
+            <th style="width: 22%;">Summaries to Use</th>
+            <th style="width: 54%;">What to Include From Your Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Introduction</strong></td>
+            <td>Big Picture</td>
+            <td>Hook your reader! Name <em>The Call of the Wild</em> by Jack London, introduce Buck, and hint at his journey from a gentle house dog to a wild northern leader.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Setting &amp; Characters</strong></td>
+            <td>Chapters 1–6</td>
+            <td>Contrast Judge Miller's warm California valley with the freezing Alaskan/Yukon trails. Introduce Buck (protagonist), Spitz (rival/antagonist), cruel owners (Hal, Charles, and Mercedes), and John Thornton (loving master).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Plot Summary</strong></td>
+            <td>Chapters 1–7<br><em>(grouped!)</em></td>
+            <td><strong>Beginning (Ch. 1–2):</strong> Buck is stolen, shipped to Dyea, Alaska, and learns sled-dog survival.<br><strong>Middle (Ch. 3–5):</strong> Journey to Dawson, defeating Spitz to lead the team, losing Dave, starvation under cruel owners, and John Thornton rescuing Buck from thin ice.<br><strong>Turning Point (Ch. 6–7):</strong> Buck's devotion to Thornton (river rapids, 1,000-pound sled pull), the quest for gold, and the call of the timber wolf.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Theme &amp; Change</strong></td>
+            <td>Chapters 1 &amp; 7</td>
+            <td>Compare who Buck is at the beginning with who he becomes at the end. What does the novel show about survival, loyalty, love, and answering one's true nature?</td>
+          </tr>
+          <tr>
+            <td><strong>5. Opinion &amp; Review</strong></td>
+            <td>Your Thoughts</td>
+            <td>Share what you thought of the book, point to one or two memorable moments (like the sled pull or Buck meeting the wolf), and say who should read it next.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="word-bank-grid">
+        <div>
+          <h4>Proper Nouns to Capitalize</h4>
+          <p style="margin:0; text-indent:0;">
+            <em>The Call of the Wild</em> &bull; Jack London &bull; Buck &bull; Judge Miller (Judge Miller's) &bull; California &bull; Santa Clara Valley &bull; Dyea &bull; Alaska &bull; Dawson &bull; Yukon &bull; Spitz &bull; Dave &bull; Hal, Charles, and Mercedes &bull; John Thornton (Thornton's) &bull; Yeehats
+          </p>
+        </div>
+        <div>
+          <h4>Tricky Spellings From Your Notes</h4>
+          <p style="margin:0; text-indent:0;">
+            learns &bull; instincts &bull; trouble &bull; move &bull; rescues &bull; cliff &bull; <strong>off</strong> a cliff &bull; thousand &bull; instead &bull; valley &bull; follows / followed &bull; quarreling &bull; starving &bull; sled &bull; journey &bull; loyalty &bull; wild &bull; timber wolf &bull; its / it's
+          </p>
+        </div>
+      </div>
+
+      <div class="grammar-callout">
+        <h3>Rama Lama's Four Golden Rules Before You Write</h3>
+        <ul>
+          <li><strong>Step 1 — Plan First:</strong> Fill out the 1-page Planning Outline on the next sheet using short phrases (not full sentences yet).</li>
+          <li><strong>Step 2 — Pick Your Tense:</strong> Check <em>either</em> Present Tense <em>or</em> Past Tense at the top of your outline—and keep every sentence in that same tense!</li>
+          <li><strong>Step 3 — Draft Smoothly:</strong> Turn each outline box into one clear paragraph (about 4–6 sentences per paragraph, aiming for roughly 250–380 words total).</li>
+          <li><strong>Step 4 — Proofread in Four Quick Passes:</strong> Never try to check everything at once! Run each pass on the final checklist separately.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: PRINTABLE PLANNING OUTLINE ==================== -->
+    <section class="chapter print-page-break">
+      <h2 class="chapter-heading" style="margin-top: 0;">Planning Outline — <em>The Call of the Wild</em> Book Report</h2>
+
+      <div class="worksheet-banner">
+        <span><strong>Name:</strong> ________________________________________</span>
+        <span><strong>Date:</strong> ________________________</span>
+      </div>
+
+      <div class="tense-choice-bar">
+        <strong>My Chosen Verb Tense (check ONE and stick with it!):</strong>
+        &nbsp;&nbsp;&nbsp; ☐ <strong>Present Tense</strong> <em>(Buck learns, travels, rescues…)</em>
+        &nbsp;&nbsp;&nbsp; ☐ <strong>Past Tense</strong> <em>(Buck learned, traveled, rescued…)</em>
+      </div>
+
+      <div class="outline-box">
+        <div class="outline-box-title">Paragraph 1 &bull; Introduction &amp; Hook</div>
+        <div class="outline-prompt">Book title &amp; author, main character (Buck), main setting, and an attention-grabbing opening idea:</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="outline-box">
+        <div class="outline-box-title">Paragraph 2 &bull; Setting &amp; Key Characters</div>
+        <div class="outline-prompt">Where and when does the story happen? Describe Buck at the start + 2–3 key characters (Spitz, cruel owners, John Thornton):</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="outline-box">
+        <div class="outline-box-title">Paragraph 3 &bull; Plot Summary (Beginning &rarr; Middle &rarr; Turning Point)</div>
+        <div class="outline-prompt">List the 4–5 biggest events from Ch. 1–7 in order. Jot a cause-and-effect word (because, so, after, when) to connect them:</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="outline-box">
+        <div class="outline-box-title">Paragraph 4 &bull; Theme &amp; How Buck Changes</div>
+        <div class="outline-prompt">How is Buck different at the end compared to Chapter 1? What big idea about survival, loyalty, or nature does the book teach?</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+
+      <div class="outline-box">
+        <div class="outline-box-title">Paragraph 5 &bull; Personal Opinion &amp; Recommendation</div>
+        <div class="outline-prompt">Did you enjoy the book? Name 1–2 specific favorite or memorable scenes to explain why, and say who would enjoy reading it:</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: FINAL 4-PASS PROOFREADING CHECKLIST ==================== -->
+    <section class="chapter print-page-break">
+      <h2 class="chapter-heading" style="margin-top: 0;">Final Four-Pass Proofreading Checklist</h2>
+
+      <p class="story-paragraph first-para" style="margin-bottom: 0.6rem;">
+        After you finish writing your draft of <em>The Call of the Wild</em> book report, check your paper in <strong>four separate passes</strong>—one pass at a time—and tick each box in pencil only after you have double-checked it!
+      </p>
+
+      <div class="checklist-panel">
+        <div class="checklist-pass">
+          <div class="checklist-pass-title">Pass 1 &bull; Structure &amp; Content</div>
+          <ul class="check-list">
+            <li><span class="check-box-sym">☐</span> My report has <strong>five clear, indented paragraphs</strong> (Introduction, Setting &amp; Characters, Plot Summary, Theme &amp; Change, Personal Review).</li>
+            <li><span class="check-box-sym">☐</span> I included the full title (<em>The Call of the Wild</em>, underlined if handwritten) and author (Jack London).</li>
+            <li><span class="check-box-sym">☐</span> My plot summary flows smoothly from beginning to turning point without listing "In Chapter 1… In Chapter 2…".</li>
+            <li><span class="check-box-sym">☐</span> I explained how Buck changes from start to finish and shared a clear theme or big idea.</li>
+            <li><span class="check-box-sym">☐</span> I gave my honest opinion backed by at least one or two specific details or moments from the novel.</li>
+          </ul>
+        </div>
+
+        <div class="checklist-pass">
+          <div class="checklist-pass-title">Pass 2 &bull; Verb Tense Consistency</div>
+          <ul class="check-list">
+            <li><span class="check-box-sym">☐</span> I pointed to every action verb in every paragraph to verify that it matches the <strong>one tense</strong> I checked on my outline.</li>
+            <li><span class="check-box-sym">☐</span> I did not accidentally slip from present tense into past tense (or from past tense into present tense) inside a paragraph.</li>
+          </ul>
+        </div>
+
+        <div class="checklist-pass">
+          <div class="checklist-pass-title">Pass 3 &bull; Spelling, Capitalization &amp; Apostrophes</div>
+          <ul class="check-list">
+            <li><span class="check-box-sym">☐</span> I read my draft <strong>backward, word by word</strong>, and checked tricky words against the Spell-Check Bank (<em>learns, trouble, move, rescues, cliff, thousand, instead, valley, follows, quarreling</em>).</li>
+            <li><span class="check-box-sym">☐</span> I double-checked short look-alike words: <strong>off / of</strong>, <strong>from / frame</strong>, <strong>lose / loose</strong>, and <strong>its / it's</strong>.</li>
+            <li><span class="check-box-sym">☐</span> Every proper name and place is capitalized everywhere it appears (<strong>Buck, Judge Miller, Spitz, Dave, John Thornton, California, Dyea, Alaska, Dawson, Yukon</strong>)—even mid-sentence and after a page turn!</li>
+            <li><span class="check-box-sym">☐</span> Every ordinary noun in the middle of a sentence stays lowercase.</li>
+            <li><span class="check-box-sym">☐</span> I added a <strong>possessive apostrophe</strong> whenever something belongs to someone (<em>Judge Miller's, Buck's, Thornton's, dogs'</em>).</li>
+          </ul>
+        </div>
+
+        <div class="checklist-pass">
+          <div class="checklist-pass-title">Pass 4 &bull; Read-Aloud Flow, Punctuation &amp; Cause-and-Effect</div>
+          <ul class="check-list">
+            <li><span class="check-box-sym">☐</span> I read every sentence <strong>out loud</strong> slowly, one by one, and each sentence makes complete sense on its own with no missing small words (<em>in, to, the, that</em>) and no sentence fragments.</li>
+            <li><span class="check-box-sym">☐</span> Every single sentence ends with a period, question mark, or exclamation point.</li>
+            <li><span class="check-box-sym">☐</span> I put commas after introductory phrases (<em>"At first," "After many months,"</em>) and before <em>and, but,</em> or <em>so</em> when connecting two complete sentences.</li>
+            <li><span class="check-box-sym">☐</span> When a sentence connects two events, I showed <strong>cause and effect</strong> (<em>because, so, when, after, although</em>) instead of stringing unrelated events together with <em>and</em>.</li>
+            <li><span class="check-box-sym">☐</span> I replaced vague words (<em>"very mean," "good," "stuff"</em>) with specific, accurate details from the story.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-callout" style="margin-top: 0.7rem;">
+        <h3>Ready to Submit?</h3>
+        <p style="margin: 0; text-indent: 0; line-height: 1.45;">
+          Once all four passes are checked off, write your clean final copy neatly in your literature notebook (or on lined paper) and upload it for grading. You already know Buck's story inside and out—now let your careful craftsmanship make every sentence shine!
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="book-footer">
+      <p>The Primer Educational Series &bull; Writing Your Fifth-Grade Book Report — The Call of the Wild</p>
+    </footer>
+
+  </article>
+
+  <!-- Tap Zones & Page Counter -->
+  <div id="eink-tap-left" class="eink-tap-zone eink-tap-left" title="Turn to Previous Page"></div>
+  <div id="eink-tap-right" class="eink-tap-zone eink-tap-right" title="Turn to Next Page"></div>
+  <div id="eink-page-bar" class="eink-page-bar">
+    <div class="eink-bar-left">
+      <a href="../index.html" class="eink-bar-btn eink-bar-home" title="Return to Index" aria-label="Return to Index">
+        <svg class="eink-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+      <button type="button" id="eink-submit-btn" class="eink-bar-btn eink-bar-submit" title="Complete &amp; Submit Exercises" aria-label="Complete &amp; Submit Exercises" data-primer-action="submit">
+        <svg class="eink-icon eink-submit-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </button>
+    </div>
+    <span id="eink-page-text">Page 1 of 1 &bull; ⚡ E-Ink Paginated Layout</span>
+    <button type="button" id="eink-refresh-btn" class="eink-bar-btn eink-bar-refresh" title="Refresh Page" aria-label="Refresh Page">
+      <svg class="eink-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Dynamic Display Engine & Full-Page Turn Controller -->
+  <script>
+    (function() {
+      // Neutralize any injected scroll-snap stylesheets that force min-height: 100vh on section elements
+      function purgeScrollSnap() {
+        const snap = document.getElementById('primer-scroll-snap');
+        if (snap) {
+          snap.remove();
+        }
+      }
+      purgeScrollSnap();
+      if (window.MutationObserver) {
+        const snapObserver = new MutationObserver(purgeScrollSnap);
+        snapObserver.observe(document.head || document.documentElement, { childList: true, subtree: true });
+      }
+
+      const STORAGE_KEY = 'primer_reader_mode';
+
+      function getSystemMode() {
+        const savedMode = localStorage.getItem(STORAGE_KEY);
+        if (savedMode) return savedMode;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'lcd' || urlParams.get('lcd') === '1' || window.location.hash.includes('lcd')) {
+          return 'lcd';
+        }
+        if (urlParams.get('mode') === 'eink' || urlParams.get('eink') === '1' || window.location.hash.includes('eink')) {
+          return 'eink';
+        }
+
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const platform = (navigator.platform || '').toLowerCase();
+        const vendor = (navigator.vendor || '').toLowerCase();
+
+        const einkKeywords = [
+          'boox', 'onyx', 'noteair', 'note air', 'noteair3', 'noteair3c', 'tabultra', 'tab ultra', 
+          'tabmini', 'palma', 'leaf', 'poke', 'max3', 'max2', 'nova', 'likebook', 'meebook', 
+          'kindle', 'kobo', 'tolino', 'nook', 'e-ink', 'eink', 'paperwhite', 'hisense'
+        ];
+        const isEinkHardwareUA = einkKeywords.some(keyword => ua.includes(keyword) || platform.includes(keyword) || vendor.includes(keyword));
+        if (isEinkHardwareUA) return 'eink';
+
+        const isSlowUpdate = window.matchMedia('(update: slow)').matches;
+        const prefersHighContrast = window.matchMedia('(prefers-contrast: more)').matches || window.matchMedia('(prefers-contrast: high)').matches;
+        const isForcedColors = window.matchMedia('(forced-colors: active)').matches;
+        const isMonochrome = window.matchMedia('(monochrome)').matches;
+        if (isSlowUpdate || prefersHighContrast || isForcedColors || isMonochrome) return 'eink';
+
+        const width = window.screen.width;
+        const height = window.screen.height;
+        const isAndroid = /android/i.test(ua);
+        const isEinkScreenRes = isAndroid && (
+          (width === 1404 && height === 1872) || (width === 1872 && height === 1404) ||
+          (width === 1860 && height === 2480) || (width === 2480 && height === 1860) ||
+          (width === 1200 && height === 1600) || (width === 1600 && height === 1200) ||
+          (width === 936  && height === 1248) || (width === 1248 && height === 936)
+        );
+        if (isEinkScreenRes) return 'eink';
+
+        return 'eink';
+      }
+
+      function applyMode(mode) {
+        document.body.classList.remove('mode-lcd', 'mode-eink', 'mode-lcd-user');
+        if (mode === 'eink') {
+          document.body.classList.add('mode-eink');
+        } else {
+          document.body.classList.add('mode-lcd', 'mode-lcd-user');
+        }
+        updateButtonLabel(mode);
+        updatePageCounter();
+      }
+
+      function updateButtonLabel(mode) {
+        const btn = document.getElementById('mode-toggle-btn');
+        if (btn) {
+          btn.innerHTML = mode === 'eink' ? '📜 Switch to Classic LCD' : '⚡ Switch to E-Ink Page Mode';
+        }
+      }
+
+      function toggleMode() {
+        const currentMode = document.body.classList.contains('mode-eink') ? 'eink' : 'lcd';
+        const newMode = currentMode === 'eink' ? 'lcd' : 'eink';
+        localStorage.setItem(STORAGE_KEY, newMode);
+        applyMode(newMode);
+      }
+
+      function getPaginatedContainer() {
+        return document.querySelector('.book-page');
+      }
+
+      function getCurrentPageInfo() {
+        const container = getPaginatedContainer();
+        if (!container || !document.body.classList.contains('mode-eink')) {
+          const pageHeight = window.innerHeight;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const totalHeight = document.documentElement.scrollHeight;
+          const totalPages = Math.max(1, Math.ceil(totalHeight / pageHeight));
+          const currentPage = Math.min(totalPages, Math.floor(scrollTop / pageHeight) + 1);
+          return { currentPage, totalPages, pageHeight };
+        }
+
+        const pageWidth = container.clientWidth || window.innerWidth;
+        const scrollLeft = container.scrollLeft;
+        const totalWidth = container.scrollWidth;
+        const totalPages = Math.max(1, Math.round(totalWidth / pageWidth));
+        const currentPage = Math.min(totalPages, Math.round(scrollLeft / pageWidth) + 1);
+        return { currentPage, totalPages, pageWidth };
+      }
+
+      function updatePageCounter() {
+        const textSpan = document.getElementById('eink-page-text');
+        if (!textSpan || !document.body.classList.contains('mode-eink')) return;
+        const { currentPage, totalPages } = getCurrentPageInfo();
+        textSpan.innerHTML = `Page ${currentPage} of ${totalPages} &bull; ⚡ E-Ink Paginated Layout`;
+      }
+
+      function notifyPageChanged(fromPageIndex, toPageIndex) {
+        if (fromPageIndex === toPageIndex) return;
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.onPageChanged === 'function') {
+            window.AndroidBridge.onPageChanged(fromPageIndex, toPageIndex);
+          }
+        } catch (e) {
+          console.warn('AndroidBridge.onPageChanged failed', e);
+        }
+      }
+
+      function turnPage(direction) {
+        if (!document.body.classList.contains('mode-eink')) return;
+        const container = getPaginatedContainer();
+
+        if (!container) {
+          const pageHeight = window.innerHeight;
+          const currentScroll = window.scrollY || document.documentElement.scrollTop;
+          const totalHeight = document.documentElement.scrollHeight;
+          const totalPages = Math.max(1, Math.ceil(totalHeight / pageHeight));
+          const fromPage = Math.min(totalPages - 1, Math.max(0, Math.floor(currentScroll / pageHeight)));
+          let toPage = Math.min(totalPages - 1, Math.max(0, fromPage + direction));
+
+          if (fromPage !== toPage) {
+            notifyPageChanged(fromPage, toPage);
+            window.scrollTo({ top: toPage * pageHeight, behavior: 'instant' });
+            updatePageCounter();
+          }
+          return;
+        }
+
+        const pageWidth = container.clientWidth || window.innerWidth;
+        const currentScroll = container.scrollLeft;
+        const totalPages = Math.max(1, Math.round(container.scrollWidth / pageWidth));
+        const fromPage = Math.min(totalPages - 1, Math.max(0, Math.round(currentScroll / pageWidth)));
+        let toPage = Math.min(totalPages - 1, Math.max(0, fromPage + direction));
+
+        if (fromPage !== toPage) {
+          notifyPageChanged(fromPage, toPage);
+          container.scrollTo({
+            left: toPage * pageWidth,
+            behavior: 'instant'
+          });
+          updatePageCounter();
+        }
+      }
+
+      function goToPage(targetIndex) {
+        const info = getCurrentPageInfo();
+        const fromPage = info.currentPage - 1;
+        const toPage = Math.min(info.totalPages - 1, Math.max(0, targetIndex));
+        if (fromPage === toPage) return;
+
+        notifyPageChanged(fromPage, toPage);
+        const container = getPaginatedContainer();
+        if (container && document.body.classList.contains('mode-eink')) {
+          const pageWidth = container.clientWidth || window.innerWidth;
+          container.scrollTo({ left: toPage * pageWidth, behavior: 'instant' });
+        } else {
+          const pageHeight = window.innerHeight;
+          window.scrollTo({ top: toPage * pageHeight, behavior: 'instant' });
+        }
+        updatePageCounter();
+      }
+      window.primerGoToPage = goToPage;
+
+      document.addEventListener('DOMContentLoaded', function() {
+        const savedMode = localStorage.getItem(STORAGE_KEY);
+        const activeMode = savedMode ? savedMode : getSystemMode();
+        applyMode(activeMode);
+
+        const btn = document.getElementById('mode-toggle-btn');
+        if (btn) {
+          btn.addEventListener('click', toggleMode);
+        }
+
+        const tapLeft = document.getElementById('eink-tap-left');
+        const tapRight = document.getElementById('eink-tap-right');
+
+        if (tapLeft) {
+          tapLeft.addEventListener('click', function(e) {
+            e.stopPropagation();
+            turnPage(-1);
+          });
+        }
+        if (tapRight) {
+          tapRight.addEventListener('click', function(e) {
+            e.stopPropagation();
+            turnPage(1);
+          });
+        }
+
+        const refreshBtn = document.getElementById('eink-refresh-btn');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            window.location.reload();
+          });
+        }
+
+        window.addEventListener('keydown', function(e) {
+          if (!document.body.classList.contains('mode-eink')) return;
+          if (e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            turnPage(1);
+          } else if (e.key === 'PageUp' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            turnPage(-1);
+          }
+        });
+
+        const container = getPaginatedContainer();
+        if (container) {
+          container.addEventListener('scroll', updatePageCounter, { passive: true });
+        }
+        window.addEventListener('scroll', updatePageCounter, { passive: true });
+        window.addEventListener('resize', updatePageCounter, { passive: true });
+
+        // Inline Audio Playback for Dictation & Audio Badges (Plays without leaving page)
+        let currentAudio = null;
+        let activeAudioBtn = null;
+
+        document.addEventListener('click', function(e) {
+          const btn = e.target.closest('.audio-play-btn, .audio-prompt-btn');
+          if (!btn) return;
+
+          const audioSrc = btn.getAttribute('data-audio') || btn.getAttribute('href');
+          if (!audioSrc) return;
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            if (activeAudioBtn) {
+              activeAudioBtn.classList.remove('is-playing');
+            }
+          }
+
+          try {
+            const audio = new Audio();
+            audio.src = audioSrc;
+            audio.preload = 'auto';
+            currentAudio = audio;
+            activeAudioBtn = btn;
+            btn.classList.add('is-playing');
+
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(function(err) {
+                console.warn('Audio playback failed for ' + audioSrc + ':', err);
+                btn.classList.remove('is-playing');
+              });
+            }
+
+            audio.addEventListener('ended', function() {
+              btn.classList.remove('is-playing');
+              if (currentAudio === audio) {
+                currentAudio = null;
+                activeAudioBtn = null;
+              }
+            });
+
+            audio.addEventListener('error', function(err) {
+              console.error('Audio load error for ' + audioSrc + ':', audio.error || err);
+              btn.classList.remove('is-playing');
+            });
+          } catch (ex) {
+            console.error('Exception initiating Audio:', ex);
+            btn.classList.remove('is-playing');
+          }
+        });
+
+        // ── Exercise Target Resolution & Dedicated Submit Handler ───────
+        function findExerciseTargets() {
+          const container = getPaginatedContainer() || document.documentElement;
+          const isEink = document.body && document.body.classList.contains('mode-eink');
+          const pageWidth = container.clientWidth || window.innerWidth || 1;
+          const pageHeight = window.innerHeight || 1;
+
+          const exerciseSections = document.querySelectorAll('.exercise-section, .primer-exercise, .primer-capture');
+          const targets = [];
+          const metaNodeId = document.querySelector('meta[name="primer-uuid"]')?.content || '';
+
+          exerciseSections.forEach(function(el, idx) {
+            const sectionProblemId = el.dataset.problemId || ('exercise_part_' + (idx + 1));
+            const sectionNodeId = el.dataset.nodeId || metaNodeId;
+            const sectionPrompt = el.dataset.prompt || (el.querySelector('.exercise-heading')?.textContent?.trim() || '');
+            const sectionPages = new Set();
+
+            function addPoint(x, y) {
+              let p = 0;
+              if (isEink && container.scrollWidth > container.clientWidth) {
+                p = Math.max(0, Math.floor((x + container.scrollLeft) / pageWidth));
+              } else {
+                p = Math.max(0, Math.floor((y + (window.scrollY || document.documentElement.scrollTop)) / pageHeight));
+              }
+              sectionPages.add(p);
+            }
+
+            // Check bounding rects of the section (handles multi-column fragmentation)
+            const rects = el.getClientRects();
+            if (rects && rects.length > 0) {
+              for (let r = 0; r < rects.length; r++) {
+                addPoint(rects[r].left, rects[r].top);
+                addPoint(rects[r].right - 2, rects[r].bottom - 2);
+              }
+            } else {
+              addPoint(el.offsetLeft, el.offsetTop);
+              addPoint(el.offsetLeft + el.offsetWidth - 2, el.offsetTop + el.offsetHeight - 2);
+            }
+
+            // Check every interactive/content item within the section
+            const childItems = el.querySelectorAll('.dictation-item, .matching-item, .morphology-item, .stylus-writing-area, .word-bank-box, .exercise-heading, .exercise-instructions, p, h2, h3');
+            childItems.forEach(function(item) {
+              const ir = item.getBoundingClientRect();
+              if (ir.width > 0 || ir.height > 0) {
+                addPoint(ir.left, ir.top);
+                addPoint(ir.right - 2, ir.bottom - 2);
+              }
+            });
+
+            // If section spans multiple pages, register each page index
+            const sortedPages = Array.from(sectionPages).sort(function(a, b) { return a - b; });
+            sortedPages.forEach(function(pageIndex, subIdx) {
+              const subProblemId = sortedPages.length > 1 ? (sectionProblemId + '_p' + (subIdx + 1)) : sectionProblemId;
+              targets.push({
+                pageIndex: pageIndex,
+                problemId: subProblemId,
+                nodeId: sectionNodeId,
+                prompt: sectionPrompt + (sortedPages.length > 1 ? ' (Page ' + (subIdx + 1) + ')' : '')
+              });
+            });
+          });
+
+          // Sort all discovered exercise targets by page index
+          targets.sort(function(a, b) { return a.pageIndex - b.pageIndex; });
+          return targets;
+        }
+
+        // Auto-show submit button in bottom bar if exercise sections are present
+        const exerciseTargets = findExerciseTargets();
+        const submitBtn = document.getElementById('eink-submit-btn') || document.querySelector('.eink-bar-submit');
+        if (submitBtn && (exerciseTargets.length > 0 || document.querySelector('.exercise-section, .primer-exercise, .primer-capture'))) {
+          submitBtn.classList.add('is-visible');
+        }
+
+        document.addEventListener('click', function(e) {
+          const btn = e.target.closest('[data-primer-action="submit"], .eink-bar-submit, .primer-submit-btn');
+          if (!btn) return;
+
+          e.preventDefault();
+          e.stopPropagation();
+
+          if (btn.disabled || btn.classList.contains('is-submitting') || btn.classList.contains('is-submitted')) return;
+
+          btn.disabled = true;
+          btn.classList.add('is-submitting');
+          btn.setAttribute('title', 'Saving & Submitting Exercises...');
+
+          const targets = findExerciseTargets();
+          const nextUrl = btn.dataset.nextUrl || btn.getAttribute('href') || '../index.html';
+          const metadata = {
+            uuid: document.querySelector('meta[name="primer-uuid"]')?.content || '',
+            intervention_id: document.querySelector('meta[name="primer-intervention-id"]')?.content || '',
+            is_intervention: document.querySelector('meta[name="primer-is-intervention"]')?.content === 'true' || !!document.querySelector('meta[name="primer-intervention-id"]')?.content,
+            key_path: document.querySelector('meta[name="primer-key-path"]')?.content || '',
+            week: document.querySelector('meta[name="primer-week"]')?.content || '',
+            day: document.querySelector('meta[name="primer-day"]')?.content || '',
+            title: document.title || '',
+            submittedAt: new Date().toISOString()
+          };
+
+          console.log('[PrimerReader] Bottom-bar submit button clicked. Target exercises:', targets, 'Metadata:', metadata);
+
+          function showSubmissionConfirmation(bundleId, totalPages, attemptedPages, msg) {
+            btn.classList.remove('is-submitting');
+            btn.classList.add('is-submitted');
+            btn.disabled = true;
+            btn.setAttribute('title', 'Exercises Submitted Successfully');
+            // Swap Upward Arrow to Check Mark SVG
+            btn.innerHTML = `
+              <svg class="eink-icon eink-submit-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            `;
+          }
+
+          // Global bridge callback hooks
+          window.onPrimerStagingComplete = function(bundleId, totalPages, attemptedPages, msg) {
+            showSubmissionConfirmation(bundleId, totalPages, attemptedPages, msg);
+          };
+          window.PrimerCallbacks = window.PrimerCallbacks || {};
+          window.PrimerCallbacks.onStagedCaptureComplete = window.onPrimerStagingComplete;
+
+          window.onUploadFailure = function(errorMsg) {
+            console.error('[PrimerReader] Submission Staging Error:', errorMsg);
+            btn.disabled = false;
+            btn.classList.remove('is-submitting');
+            btn.setAttribute('title', 'Submission Error. Click to retry.');
+            btn.innerHTML = `
+              <svg class="eink-icon eink-submit-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            `;
+          };
+
+          if (window.AndroidBridge && typeof window.AndroidBridge.requestStagedCapture === 'function') {
+            try {
+              window.AndroidBridge.requestStagedCapture(
+                nextUrl,
+                JSON.stringify(targets),
+                JSON.stringify(metadata)
+              );
+            } catch (err) {
+              console.error('AndroidBridge.requestStagedCapture call failed:', err);
+              btn.disabled = false;
+              btn.classList.remove('is-submitting');
+              btn.setAttribute('title', 'Complete & Submit Exercises');
+            }
+          } else if (window.AndroidBridge && typeof window.AndroidBridge.captureAndUpload === 'function') {
+            window.AndroidBridge.captureAndUpload(JSON.stringify(metadata));
+          } else {
+            // Browser / local preview fallback
+            setTimeout(function() {
+              showSubmissionConfirmation('browser_preview', targets.length, targets.length);
+            }, 600);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
